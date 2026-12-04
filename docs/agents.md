@@ -185,8 +185,35 @@ them: `jobs.<id>` and `jobs.<id>.cancel` while one runs, then `jobs.done.<id>`,
 `jobs.done.<id>.dismiss`. The question asked when a project is closed under a render has
 `confirm.wait`, `confirm.canceljob` and `confirm.keepworking`.
 
-`loopcraft-cli` with no arguments prints every subcommand: `commands`, `info`, `run`, `render`,
-`convert`, `mcp`, `control`.
+`loopcraft-cli` with no arguments prints every subcommand (`commands`, `info`, `run`, `render`,
+`convert`, `mcp`, `control`) and exits 2; `loopcraft-cli --help`, `loopcraft-cli help <subcommand>` and
+`loopcraft-cli <subcommand> --help` print the help, which is the reference for every flag. The same
+text is installed as man pages (`man loopcraft-cli-render`) and as bash, zsh and fish completions by the
+Linux and FreeBSD packages.
+
+#### Follows RFC-0018
+
+`loopcraft-cli` follows [RFC-0018](https://github.com/storytold/craft-contrib/blob/main/rfcs/0018-cli-conventions.md)
+(command-line conventions), except where listed here:
+
+- Exit codes: 0 done, 1 the command failed, 2 a usage error (an unknown or repeated flag, a bad value,
+  flags that conflict or that the mode does not use). Usage errors are found before any work starts and
+  go to stderr as `error: <message>`; so do failures.
+- `--version` and `-V` work on the top level and on every subcommand; there is no `version` subcommand.
+- Paths are read as `OsString` and kept as `PathBuf`.
+- `--json` is on `commands`, the one subcommand whose output is a list a program reads. The other
+  subcommands already print JSON. `convert` refuses an output that is its input, so there
+  is no `--in-place`; no environment variable sets a flag (there are none).
+- Not met yet: the ast-grep rules of RFC section 3 are not turned on (they need craft-common-actions to
+  host them), and the macOS and Windows zips carry no completions or man pages (rule 1.9 leaves
+  them out of scope).
+
+Changes from the hand-written parser: a mistyped or repeated flag, or a value outside its set
+(`--bits 20`, `--kbps 100`, `--mode never`), is now a usage error where it was ignored or failed late;
+`render --pattern --mode song` is refused where `--pattern` won silently; `--demo NAME` takes only a
+demo song's name; `convert` flags that do not apply to the kind of conversion (`--bits` with MIDI,
+`--quantize` with audio) are refused; and `loopcraft-cli` with no arguments exits 2 instead of 0.
+Error messages now begin with `error:` instead of `loopcraft-cli:`.
 
 ### Time signature and tempo along the song
 
