@@ -13,3 +13,11 @@ loopcraft-engine = { workspace = true }
 loopcraft-automation = { workspace = true }
 loopcraft-audiofile = { workspace = true }
 serde_json = { workspace = true }
+clap = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+clap_complete = { workspace = true }
+clap_mangen = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }
