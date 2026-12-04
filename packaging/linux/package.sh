@@ -89,6 +89,7 @@ mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/usr/share/icons/"
 mkdir -p "$STAGE/usr/share/doc/loopcraft"
 copy_docs "$STAGE/usr/share/doc/loopcraft"
+"$ROOT/packaging/stage-cli-docs.sh" "$STAGE/usr/share" "$WORK/cli-docs"
 
 if command -v desktop-file-validate >/dev/null; then
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"

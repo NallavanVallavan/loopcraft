@@ -80,10 +80,13 @@ sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$LOOPCRAFT_BUILD_DATE/g" \
   "$LINUX/$APP_ID.metainfo.xml.in" >"$STAGE/share/metainfo/$APP_ID.metainfo.xml"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/share/icons/"
 copy_docs "$STAGE/share/doc/loopcraft"
+"$ROOT/packaging/stage-cli-docs.sh" "$STAGE/share" "$WORK/cli-docs"
 
 for f in bin/loopcraft bin/loopcraft-cli "share/applications/$APP_ID.desktop" \
   "share/icons/hicolor/256x256/apps/$APP_ID.png" "share/icons/hicolor/scalable/apps/$APP_ID.svg" \
-  share/doc/loopcraft/LICENSE-MIT share/doc/loopcraft/LICENSE-APACHE; do
+  share/doc/loopcraft/LICENSE-MIT share/doc/loopcraft/LICENSE-APACHE \
+  share/bash-completion/completions/loopcraft-cli share/zsh/site-functions/_loopcraft-cli \
+  share/fish/vendor_completions.d/loopcraft-cli.fish share/man/man1/loopcraft-cli.1; do
   if [ ! -e "$STAGE/$f" ]; then echo "error: $f is missing from the package" >&2; exit 1; fi
 done
 
